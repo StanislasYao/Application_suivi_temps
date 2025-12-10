@@ -1,5 +1,4 @@
 
-// lib/models/project.dart
 class Project {
   final String id;
   final String name;
@@ -9,7 +8,6 @@ class Project {
     required this.name,
   });
 
-  // Pour sauvegarde locale (JSON)
   factory Project.fromJson(Map<String, dynamic> json) {
     return Project(
       id: json['id'] as String,

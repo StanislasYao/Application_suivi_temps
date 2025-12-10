@@ -1,9 +1,6 @@
 import 'dart:convert';
-
 import 'package:flutter/foundation.dart';
 import 'package:localstorage/localstorage.dart';
-
-
 import '../models/project.dart';
 import '../models/task.dart';
 import '../models/time_entry.dart';
@@ -18,8 +15,7 @@ class TimeEntryProvider extends ChangeNotifier {
   List<Project> get projects => List.unmodifiable(_projects);
   List<Task> get tasks => List.unmodifiable(_tasks);
   List<TimeEntry> get entries => List.unmodifiable(_entries);
-
-  // ----------------- Gestion des entrées -----------------
+  //les entrées
 
   void addEntry(TimeEntry entry) {
     _entries.add(entry);
@@ -33,7 +29,6 @@ class TimeEntryProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // Regrouper par projet (pour l’onglet "Grouped by Projects")
   Map<Project, List<TimeEntry>> entriesGroupedByProject() {
     final Map<Project, List<TimeEntry>> result = {};
     for (final entry in _entries) {
@@ -45,7 +40,7 @@ class TimeEntryProvider extends ChangeNotifier {
     return result;
   }
 
-  // ----------------- Gestion des projets / tâches -----------------
+  // les projets et tâches
 
   void addProject(Project project) {
     _projects.add(project);
@@ -74,7 +69,7 @@ class TimeEntryProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // ----------------- Stockage local -----------------
+  // le Stockage local
 
   Future<void> loadFromStorage() async {
     await _storage.ready;

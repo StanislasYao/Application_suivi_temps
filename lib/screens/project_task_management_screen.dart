@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
 import '../models/project.dart';
 import '../models/task.dart';
 import '../providers/time_entry_provider.dart';
@@ -25,7 +24,6 @@ class _ProjectTaskManagementScreenState
     _taskController.dispose();
     super.dispose();
   }
-
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<TimeEntryProvider>(context);

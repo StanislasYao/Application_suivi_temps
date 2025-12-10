@@ -1,8 +1,6 @@
-// lib/screens/time_tracking_home_screen.dart
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
 import '../providers/time_entry_provider.dart';
 import 'add_time_entry_screen.dart';
 import 'project_task_management_screen.dart';
@@ -28,7 +26,6 @@ class _TimeTrackingHomeScreenState extends State<TimeTrackingHomeScreen>
       child: Scaffold(
         appBar: AppBar(
           title: const Text('MENU'),
-          // Utilise le Drawer icon par défaut de Scaffold si 'leading' est laissé null
           bottom: const TabBar(
             labelColor: Colors.white,
             unselectedLabelColor: Color.fromRGBO(255, 255, 255, 0.7),
@@ -39,10 +36,8 @@ class _TimeTrackingHomeScreenState extends State<TimeTrackingHomeScreen>
             ],
           ),
           actions: const [
-            // Pas d'actions ici, tout est dans le Drawer
           ],
         ),
-        // 🌟 STYLE : Implémentation du Drawer (Menu latéral)
         drawer: Drawer(
           child: Container(
             color: Colors.white, // Fond du tiroir
@@ -57,7 +52,7 @@ class _TimeTrackingHomeScreenState extends State<TimeTrackingHomeScreen>
                     'Menu',
                     style: TextStyle(
                       color: Colors.white,
-                      fontSize: 32, // Taille du texte comme dans l'image
+                      fontSize: 32,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -92,7 +87,6 @@ class _TimeTrackingHomeScreenState extends State<TimeTrackingHomeScreen>
             ),
           ),
         ),
-        // ... (TabBarView inchangé)
         floatingActionButton: FloatingActionButton(
           onPressed: () {
             Navigator.of(context).push(
